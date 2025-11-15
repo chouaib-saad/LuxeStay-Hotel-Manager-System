@@ -1,0 +1,49 @@
+@model HotelApp.Models.Reservation
+
+@{
+    ViewData["Title"] = "Create Reservation";
+}
+
+<h2>Create Reservation</h2>
+
+<div class="card card-custom form-glass p-3">
+<form asp-action="Create">
+    <div class="mb-3">
+        <label asp-for="ClientId" class="form-label"></label>
+        <select asp-for="ClientId" asp-items="ViewBag.Clients" class="form-control"></select>
+        <span asp-validation-for="ClientId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ChambreId" class="form-label"></label>
+        <select asp-for="ChambreId" asp-items="ViewBag.Chambres" class="form-control"></select>
+        <span asp-validation-for="ChambreId" class="text-danger"></span>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label asp-for="CheckIn" class="form-label"></label>
+            <input asp-for="CheckIn" class="form-control" type="date" />
+            <span asp-validation-for="CheckIn" class="text-danger"></span>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label asp-for="CheckOut" class="form-label"></label>
+            <input asp-for="CheckOut" class="form-control" type="date" />
+            <span asp-validation-for="CheckOut" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="TotalPrice" class="form-label"></label>
+        <input asp-for="TotalPrice" class="form-control" />
+        <span asp-validation-for="TotalPrice" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary-glass btn-sm">Save</button>
+    <a asp-action="Index" class="btn btn-secondary btn-sm ms-2">Cancel</a>
+</form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

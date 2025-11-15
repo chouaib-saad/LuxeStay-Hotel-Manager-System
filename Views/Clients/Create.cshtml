@@ -1,0 +1,68 @@
+@model HotelApp.Models.Client
+
+@{
+    ViewData["Title"] = "Create Client";
+}
+
+<div class="section-title">
+  <div>
+        <h3>Add New Client</h3>
+        <small class="link-muted">Create a new client profile</small>
+    </div>
+    <a class="btn btn-glass btn-sm" asp-action="Index">Back to List</a>
+</div>
+
+<div class="row justify-content-center mt-4">
+    <div class="col-lg-8">
+        <div class="card card-custom form-glass">
+   <div class="text-center mb-4">
+         <h4>Client Information</h4>
+          <p class="meta">Fill in the details below to create a new client</p>
+   </div>
+
+       <form asp-action="Create">
+     <div class="row g-3">
+       <div class="col-md-6">
+    <div class="mb-3">
+<label asp-for="FirstName" class="form-label">First Name</label>
+     <input asp-for="FirstName" class="form-control" placeholder="Enter first name" />
+      <span asp-validation-for="FirstName" class="text-danger"></span>
+  </div>
+  </div>
+       <div class="col-md-6">
+       <div class="mb-3">
+     <label asp-for="LastName" class="form-label">Last Name</label>
+   <input asp-for="LastName" class="form-control" placeholder="Enter last name" />
+    <span asp-validation-for="LastName" class="text-danger"></span>
+      </div>
+  </div>
+       </div>
+
+            <div class="mb-3">
+      <label asp-for="Email" class="form-label">Email Address</label>
+ <input asp-for="Email" type="email" class="form-control" placeholder="client@example.com" />
+  <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+
+  <div class="mb-3">
+    <label asp-for="Phone" class="form-label">Phone Number</label>
+   <input asp-for="Phone" class="form-control" placeholder="+1 (555) 123-4567" />
+      <span asp-validation-for="Phone" class="text-danger"></span>
+       </div>
+
+        <div class="d-flex gap-2 mt-4">
+      <button type="submit" class="btn btn-success-glass btn-sm flex-grow-1">
+       Save Client
+   </button>
+     <a asp-action="Index" class="btn btn-secondary btn-sm">
+       Cancel
+   </a>
+   </div>
+       </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

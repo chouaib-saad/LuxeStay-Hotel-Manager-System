@@ -1,0 +1,15 @@
+@model HotelApp.Models.Reservation
+
+@{
+    ViewData["Title"] = "Delete Reservation";
+}
+
+<div class="card card-custom p-4">
+    <h4>Delete Reservation</h4>
+    <p class="text-warning">Are you sure you want to delete reservation <strong>#@Model.Id</strong>?</p>
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger-glass btn-sm">Delete</button>
+        <a asp-action="Index" class="btn btn-secondary btn-sm ms-2">Cancel</a>
+    </form>
+</div>

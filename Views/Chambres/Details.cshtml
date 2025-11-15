@@ -1,0 +1,20 @@
+@model HotelApp.Models.Chambre
+
+@{
+    ViewData["Title"] = "Chambre Details";
+}
+
+<div class="card card-custom p-4 d-flex gap-3 align-items-start">
+    <img src="/projimg/room.jpg" class="avatar" alt="room" />
+    <div>
+        <h4>Room @Model.RoomNumber <small class="text-muted">• @Model.Type</small></h4>
+        <p class="meta">Price per night: @Model.PricePerNight.ToString("C")</p>
+        <p class="meta">Status: @(Model.IsAvailable ? "Available" : "Occupied")</p>
+        <div class="mt-3">
+            <a class="btn btn-glass btn-sm me-2" asp-action="Edit" asp-route-id="@Model.Id">Edit</a>
+            <a class="btn btn-danger-glass btn-sm" asp-action="Delete" asp-route-id="@Model.Id">Delete</a>
+        </div>
+    </div>
+</div>
+
+<a class="link-muted d-block mt-3" asp-action="Index">Back to Rooms list</a>

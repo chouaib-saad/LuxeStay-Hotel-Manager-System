@@ -1,0 +1,25 @@
+@model HotelApp.Models.Reservation
+
+@{
+    ViewData["Title"] = "Reservation Details";
+}
+
+<div class="card card-custom p-4">
+    <div class="d-flex gap-3 align-items-start">
+        <img src="/projimg/reservation.jpg" class="avatar" alt="reservation" />
+        <div>
+            <h4>Reservation #@Model.Id</h4>
+            <p class="meta">Client: @(Model.Client != null ? Model.Client.FullName : Model.ClientId.ToString())</p>
+            <p class="meta">Room: @(Model.Chambre != null ? Model.Chambre.RoomNumber : Model.ChambreId.ToString())</p>
+            <p class="meta">Check-in: @Model.CheckIn.ToString("yyyy-MM-dd")</p>
+            <p class="meta">Check-out: @Model.CheckOut.ToString("yyyy-MM-dd")</p>
+            <p class="meta">Total: @Model.TotalPrice.ToString("C")</p>
+            <div class="mt-3">
+                <a class="btn btn-glass btn-sm me-2" asp-action="Edit" asp-route-id="@Model.Id">Edit</a>
+                <a class="btn btn-danger-glass btn-sm" asp-action="Delete" asp-route-id="@Model.Id">Delete</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<a class="link-muted d-block mt-3" asp-action="Index">Back to Reservations</a>

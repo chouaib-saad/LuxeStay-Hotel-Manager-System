@@ -1,0 +1,76 @@
+@model IEnumerable<HotelApp.Models.Reservation>
+
+@{
+    ViewData["Title"] = "Reservations";
+}
+
+<div class="section-title">
+    <div>
+        <h3>Reservations Management</h3>
+   <small class="link-muted">Track and manage all hotel bookings</small>
+  </div>
+    <a class="btn btn-primary-glass" asp-action="Create">
+     New Reservation
+    </a>
+</div>
+
+<div class="row g-3 mt-3">
+@foreach(var item in Model){
+    var isUpcoming = item.CheckIn > DateTime.Now;
+    var isActive = item.CheckIn <= DateTime.Now && item.CheckOut >= DateTime.Now;
+    var statusText = isUpcoming ? "Upcoming" : (isActive ? "Active" : "Completed");
+    
+    <div class="col-12 col-md-6 col-lg-4">
+      <div class="card card-custom">
+ <div class="row g-0 align-items-center">
+            <div class="col-auto p-3">
+          <img src="/projimg/reservation.jpg" class="avatar" alt="reservation" />
+                </div>
+          <div class="col">
+           <div class="card-body">
+       <h5 class="card-title">
+          @(item.Client != null ? item.Client.FullName : "Client #" + item.ClientId)
+    </h5>
+       <p class="card-text meta mb-1">
+       Room: <strong>@(item.Chambre != null ? item.Chambre.RoomNumber : item.ChambreId.ToString())</strong>
+     </p>
+         <p class="card-text meta mb-1">
+       Dates: @item.CheckIn.ToString("MMM dd") - @item.CheckOut.ToString("MMM dd, yyyy")
+     </p>
+       <p class="card-text mb-2" style="color: var(--success); font-weight: 700;">
+        Total: @item.TotalPrice.ToString("C")
+            </p>
+            <div class="d-flex justify-content-between align-items-center">
+          <span class="meta">
+     @statusText (@((item.CheckOut - item.CheckIn).Days) nights)
+      </span>
+<div class="d-flex gap-2">
+           <a class="icon-btn" asp-action="Edit" asp-route-id="@item.Id" title="Edit">Edit</a>
+     <a class="icon-btn" asp-action="Details" asp-route-id="@item.Id" title="Details">View</a>
+               <a class="icon-btn" asp-action="Delete" asp-route-id="@item.Id" title="Delete">Delete</a>
+   </div>
+               </div>
+   </div>
+    </div>
+            </div>
+        </div>
+    </div>
+}
+</div>
+
+@if (!Model.Any())
+{
+    <div class="empty-state text-center mt-5 p-5">
+        <h4>No Reservations Found</h4>
+      <p class="meta">Start by creating your first reservation!</p>
+        <a class="btn btn-primary-glass mt-3" asp-action="Create">Create First Reservation</a>
+  </div>
+}
+
+<div class="mt-4 card card-custom p-3">
+    <div class="d-flex align-items-center gap-3">
+        <div>
+       <strong>Tip:</strong> Use New Reservation to add bookings, and click edit to update dates or price.
+      </div>
+    </div>
+</div>

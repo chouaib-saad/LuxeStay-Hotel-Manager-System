@@ -1,0 +1,22 @@
+@model HotelApp.Models.Client
+
+@{
+    ViewData["Title"] = "Client Details";
+}
+
+<div class="card card-custom p-4">
+    <div class="d-flex gap-3">
+        <img src="/projimg/clients.jpg" class="avatar" alt="client" />
+        <div>
+            <h4>@Model.FullName</h4>
+            <p class="meta">Email: @Model.Email ?? "-"</p>
+            <p class="meta">Phone: @Model.Phone ?? "-"</p>
+            <div class="mt-3">
+                <a class="btn btn-glass btn-sm me-2" asp-action="Edit" asp-route-id="@Model.Id">Edit</a>
+                <a class="btn btn-danger-glass btn-sm" asp-action="Delete" asp-route-id="@Model.Id">Delete</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<a class="link-muted d-block mt-3" asp-action="Index">Back to Clients list</a>
